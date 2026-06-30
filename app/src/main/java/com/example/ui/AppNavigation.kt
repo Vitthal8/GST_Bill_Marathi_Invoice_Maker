@@ -50,7 +50,8 @@ fun AppNavigation(viewModel: AppViewModel) {
                     navController.navigate(Routes.DASHBOARD) {
                         popUpTo(Routes.BUSINESS_PROFILE) { inclusive = true }
                     }
-                }
+                },
+                onBackClick = { navController.popBackStack() }
             )
         }
 

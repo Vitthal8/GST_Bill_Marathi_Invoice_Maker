@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Business
 import androidx.compose.material.icons.filled.Save
 import androidx.compose.material3.*
@@ -12,6 +13,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.data.BusinessProfile
 import com.example.data.Locales
@@ -22,7 +24,8 @@ import com.example.ui.AppViewModel
 @Composable
 fun BusinessProfileScreen(
     viewModel: AppViewModel,
-    onSaveSuccess: () -> Unit
+    onSaveSuccess: () -> Unit,
+    onBackClick: (() -> Unit)? = null
 ) {
     val lang by viewModel.selectedLanguage.collectAsState()
     val existingProfile by viewModel.businessProfile.collectAsState()
@@ -56,10 +59,17 @@ fun BusinessProfileScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(Locales.get("edit_profile", lang)) },
+                title = { Text(Locales.get("edit_profile", lang), fontWeight = FontWeight.Bold) },
+                navigationIcon = {
+                    if (existingProfile != null && onBackClick != null) {
+                        IconButton(onClick = onBackClick) {
+                            Icon(Icons.Default.ArrowBack, contentDescription = "Back", tint = MaterialTheme.colorScheme.primary)
+                        }
+                    }
+                },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.primaryContainer,
-                    titleContentColor = MaterialTheme.colorScheme.onPrimaryContainer
+                    containerColor = MaterialTheme.colorScheme.surface,
+                    titleContentColor = MaterialTheme.colorScheme.onSurface
                 )
             )
         }

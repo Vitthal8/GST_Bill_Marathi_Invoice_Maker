@@ -348,6 +348,10 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    fun getItemsForInvoice(invoiceId: Long): Flow<List<InvoiceItem>> {
+        return repository.getItemsForInvoice(invoiceId)
+    }
+
     fun generateNewInvoiceNumber() {
         val count = invoices.value.size
         _invoiceNumber.value = "GST-${1001 + count}"
