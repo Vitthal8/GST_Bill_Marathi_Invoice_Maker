@@ -1,0 +1,6 @@
+{
+  "name": "GST Bill",
+  "description": "Fast, offline GST invoice generator with Marathi/Hindi/English UI and direct WhatsApp sharing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
